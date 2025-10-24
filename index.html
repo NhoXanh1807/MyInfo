@@ -1,73 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
+    <title>Music & Video Player</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <div class="profile-section">
-                <div class="avatar">
-                    <span class="initial">N</span>
-                </div>
-                <h1 class="name">Welcome to My Space</h1>
-                <p class="tagline">Developer | Creator | Dreamer</p>
+    <div class="player-container">
+        <!-- Header -->
+        <header class="player-header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>Music & Video Player</h1>
+            </div>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="fullscreen-btn" id="fullscreenBtn" title="Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
             </div>
         </header>
 
-        <main class="content">
-            <section class="about">
-                <h2>About Me</h2>
-                <p>
-                    Passionate about building amazing things with code.
-                    I love exploring new technologies and sharing knowledge with the community.
-                </p>
-                <p>
-                    When I'm not coding, you can find me creating content, learning something new,
-                    or connecting with fellow developers around the world.
-                </p>
-            </section>
-
-            <section class="skills">
-                <h2>Skills & Interests</h2>
-                <div class="skill-tags">
-                    <span class="tag">Web Development</span>
-                    <span class="tag">Cloud Computing</span>
-                    <span class="tag">Open Source</span>
-                    <span class="tag">Security</span>
-                    <span class="tag">DevOps</span>
-                    <span class="tag">Content Creation</span>
+        <div class="main-content">
+            <!-- Video Player Section -->
+            <div class="video-section">
+                <div class="video-wrapper">
+                    <div id="player"></div>
+                    <div class="video-overlay" id="videoOverlay">
+                        <button class="play-overlay" id="playOverlay">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
                 </div>
-            </section>
 
-            <section class="connect">
-                <h2>Let's Connect</h2>
-                <p class="connect-text">Feel free to reach out and connect with me on social media!</p>
-                <div class="social-links">
-                    <a href="#" class="social-btn facebook" data-hint="Find my facebook like you find your crush's info" title="Facebook">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                        </svg>
-                        <span>Facebook</span>
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=pZ5JYTdVZmk" class="social-btn youtube" target="_blank" title="YouTube">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                        <span>YouTube</span>
-                    </a>
+                <!-- Video Info -->
+                <div class="video-info">
+                    <h2 class="video-title" id="videoTitle">Loading...</h2>
+                    <div class="video-stats">
+                        <span class="view-count" id="viewCount">
+                            <i class="fas fa-eye"></i> 0 views
+                        </span>
+                        <span class="duration" id="duration">
+                            <i class="fas fa-clock"></i> 00:00
+                        </span>
+                    </div>
                 </div>
-            </section>
-        </main>
 
-        <footer class="footer">
-            <p>&copy; 2024 Personal Portfolio. All rights reserved.</p>
+                <!-- Custom Controls -->
+                <div class="custom-controls">
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-filled" id="progressFilled"></div>
+                            <div class="progress-handle" id="progressHandle"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span>
+                            <span id="totalTime">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Control Buttons -->
+                    <div class="controls-buttons">
+                        <div class="controls-left">
+                            <button class="control-btn" id="prevBtn" title="Previous">
+                                <i class="fas fa-step-backward"></i>
+                            </button>
+                            <button class="control-btn play-btn" id="playBtn" title="Play">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="control-btn" id="nextBtn" title="Next">
+                                <i class="fas fa-step-forward"></i>
+                            </button>
+                        </div>
+
+                        <div class="controls-center">
+                            <button class="control-btn" id="shuffleBtn" title="Shuffle">
+                                <i class="fas fa-random"></i>
+                            </button>
+                            <button class="control-btn" id="repeatBtn" title="Repeat">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+
+                        <div class="controls-right">
+                            <button class="control-btn" id="volumeBtn" title="Volume">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <div class="volume-slider-container">
+                                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                            </div>
+                            <button class="control-btn" id="settingsBtn" title="Settings">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playlist Section -->
+            <div class="playlist-section">
+                <div class="playlist-header">
+                    <h3>
+                        <i class="fas fa-list"></i>
+                        Playlist
+                    </h3>
+                    <div class="playlist-actions">
+                        <button class="playlist-action-btn" id="clearPlaylistBtn" title="Clear Playlist">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="playlist-action-btn" id="addVideoBtn" title="Add Video">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="playlist-items" id="playlistItems">
+                    <!-- Playlist items will be generated by JavaScript -->
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search in playlist...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equalizer Visualization -->
+        <div class="equalizer" id="equalizer">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+        </div>
+
+        <!-- Add Video Modal -->
+        <div class="modal" id="addVideoModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Video to Playlist</h3>
+                    <button class="modal-close" id="closeModalBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" class="modal-input" id="videoUrlInput" placeholder="Enter YouTube URL or Video ID...">
+                    <input type="text" class="modal-input" id="videoTitleInput" placeholder="Video Title (optional)...">
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn cancel-btn" id="cancelBtn">Cancel</button>
+                    <button class="modal-btn add-btn" id="confirmAddBtn">Add Video</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="modal-close" id="closeSettingsBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label>Video Quality</label>
+                        <select class="setting-select" id="qualitySelect">
+                            <option value="default">Auto</option>
+                            <option value="hd1080">1080p</option>
+                            <option value="hd720">720p</option>
+                            <option value="large">480p</option>
+                            <option value="medium">360p</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Autoplay Next</label>
+                        <input type="checkbox" class="setting-checkbox" id="autoplayCheckbox" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label>Show Equalizer</label>
+                        <input type="checkbox" class="setting-checkbox" id="equalizerCheckbox" checked>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="player-footer">
+            <p>
+                <i class="fas fa-music"></i>
+                Music & Video Player 2024 | Made with
+                <i class="fas fa-heart"></i>
+            </p>
         </footer>
     </div>
 
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script src="script.js"></script>
 </body>
 </html>
